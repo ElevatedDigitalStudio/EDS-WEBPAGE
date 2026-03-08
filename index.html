@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elevated Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-900: #1e3a8a;
+    --accent: #0ea5e9;
+    --accent-light: #38bdf8;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 8px rgba(37,99,235,0.06);
+    --shadow-md: 0 8px 32px rgba(37,99,235,0.10);
+    --shadow-lg: 0 20px 60px rgba(37,99,235,0.14);
+    --transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--gray-800);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(37,99,235,0.07);
+    padding: 0 5vw;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: var(--transition);
+  }
+  nav.scrolled { box-shadow: var(--shadow-sm); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--blue-600), var(--accent));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 16px; color: white;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 15px; color: var(--gray-800);
+    line-height: 1.2;
+  }
+  .nav-logo-sub {
+    font-size: 10px; font-weight: 400;
+    color: var(--gray-400); letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--gray-600);
+    font-size: 14px; font-weight: 500;
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+  .nav-links a:hover { background: var(--blue-50); color: var(--blue-600); }
+
+  .lang-toggle {
+    display: flex; align-items: center;
+    background: var(--gray-100); border-radius: 40px; padding: 3px;
+    margin-left: 12px; gap: 2px;
+  }
+  .lang-btn {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 12px;
+    color: var(--gray-400); padding: 5px 12px; border-radius: 30px;
+    transition: var(--transition); letter-spacing: 0.04em;
+  }
+  .lang-btn.active {
+    background: linear-gradient(135deg, var(--blue-600), var(--accent));
+    color: white; box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+  }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    width: 22px; height: 2px; background: var(--gray-600);
+    border-radius: 2px; transition: var(--transition);
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5vw 60px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(59,130,246,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(14,165,233,0.05) 0%, transparent 70%);
+  }
+
+  .hero-grid-pattern {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-50); border: 1px solid var(--blue-100);
+    border-radius: 40px; padding: 6px 16px;
+    font-size: 12px; font-weight: 600; color: var(--blue-600);
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50% { opacity:0.5; transform: scale(1.3); }
+  }
+
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--gray-800);
+    margin-bottom: 22px;
+  }
+  .hero-headline .gradient-text {
+    background: linear-gradient(135deg, var(--blue-600), var(--accent-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--gray-600); max-width: 520px;
+    line-height: 1.7; margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    color: white; text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 14px 28px; border-radius: 50px; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+    transition: var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--blue-500), var(--accent));
+    opacity: 0; transition: var(--transition);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,235,0.4); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; color: var(--gray-800);
+    text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 14px 28px; border-radius: 50px;
+    border: 1.5px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+  .btn-wa:hover {
+    border-color: #25D366; color: #128C7E;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.15); transform: translateY(-2px);
+  }
+  .wa-icon { width: 18px; height: 18px; fill: #25D366; }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--blue-600);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800; letter-spacing: -0.025em;
+    color: var(--gray-800); line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 17px; color: var(--gray-600); max-width: 540px;
+    font-weight: 300; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 56px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-subtitle { margin: 0 auto; }
+
+  /* ── PLANS ── */
+  #plans { background: var(--gray-50); }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .plan-card {
+    background: white; border-radius: 20px;
+    padding: 36px 32px; border: 1.5px solid var(--gray-200);
+    box-shadow: var(--shadow-sm); transition: var(--transition);
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .plan-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-600), var(--accent));
+    opacity: 0; transition: var(--transition);
+  }
+  .plan-card:hover {
+    transform: translateY(-6px); border-color: var(--blue-100);
+    box-shadow: var(--shadow-lg);
+  }
+  .plan-card:hover::before { opacity: 1; }
+
+  .plan-card.featured {
+    background: linear-gradient(145deg, var(--blue-600), var(--blue-700));
+    border-color: transparent; color: white;
+  }
+  .plan-card.featured::before { opacity: 1; background: rgba(255,255,255,0.3); }
+  .plan-card.featured:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(37,99,235,0.35); }
+
+  .plan-badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    color: white; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800; margin-bottom: 6px;
+    color: inherit;
+  }
+  .plan-card.featured .plan-name { color: white; }
+
+  .plan-desc {
+    font-size: 14px; margin-bottom: 28px;
+    color: var(--gray-400); line-height: 1.5;
+  }
+  .plan-card.featured .plan-desc { color: rgba(255,255,255,0.7); }
+
+  .plan-features {
+    list-style: none; flex: 1; margin-bottom: 32px;
+  }
+  .plan-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14.5px; color: var(--gray-600);
+    padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .plan-card.featured .plan-features li { color: rgba(255,255,255,0.88); border-bottom-color: rgba(255,255,255,0.12); }
+
+  .check-icon {
+    width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px;
+    background: var(--blue-50); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue-600); font-size: 10px;
+  }
+  .plan-card.featured .check-icon { background: rgba(255,255,255,0.2); color: white; }
+
+  .plan-cta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 13px 24px; border-radius: 50px; font-weight: 600; font-size: 14px;
+    transition: var(--transition);
+    border: 1.5px solid var(--blue-600); color: var(--blue-600);
+    background: white;
+  }
+  .plan-cta:hover { background: var(--blue-600); color: white; transform: translateY(-1px); }
+  .plan-card.featured .plan-cta {
+    background: white; color: var(--blue-700);
+    border-color: transparent;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+  .plan-card.featured .plan-cta:hover { background: rgba(255,255,255,0.9); }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    background: white;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px; max-width: 1000px; margin: 0 auto;
+    position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute; top: 32px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue-100), var(--accent-light), var(--blue-100), transparent);
+    z-index: 0;
+  }
+
+  .step-card {
+    background: white; border-radius: 18px; padding: 36px 28px;
+    border: 1.5px solid var(--gray-100);
+    transition: var(--transition); text-align: center;
+    position: relative; z-index: 1;
+  }
+  .step-card:hover { border-color: var(--blue-100); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+
+  .step-num {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+    border: 2px solid var(--blue-200);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+    color: var(--blue-600); margin: 0 auto 20px;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 16px; color: var(--gray-800); margin-bottom: 8px;
+  }
+  .step-desc { font-size: 14px; color: var(--gray-400); line-height: 1.6; }
+
+  /* ── DEMOS ── */
+  #demos { background: var(--gray-50); }
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .demo-card {
+    background: white; border-radius: 18px; overflow: hidden;
+    border: 1.5px solid var(--gray-200);
+    box-shadow: var(--shadow-sm); transition: var(--transition);
+  }
+  .demo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue-100); }
+
+  .demo-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; position: relative; overflow: hidden;
+  }
+  .demo-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(37,99,235,0.05), rgba(14,165,233,0.10));
+  }
+  .demo-img-icon { position: relative; z-index: 1; opacity: 0.6; }
+
+  .demo-info { padding: 22px; }
+  .demo-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 16px; color: var(--gray-800); margin-bottom: 6px;
+  }
+  .demo-type { font-size: 12px; color: var(--gray-400); margin-bottom: 18px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .btn-demo {
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none; color: var(--blue-600);
+    font-size: 13.5px; font-weight: 600;
+    padding: 8px 18px; border-radius: 30px;
+    border: 1.5px solid var(--blue-200);
+    background: var(--blue-50);
+    transition: var(--transition);
+  }
+  .btn-demo:hover { background: var(--blue-600); color: white; border-color: var(--blue-600); }
+  .btn-demo .arrow { font-size: 11px; transition: var(--transition); }
+  .btn-demo:hover .arrow { transform: translateX(3px); }
+
+  /* ── ABOUT ── */
+  #about {
+    background: white;
+  }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .about-visual {
+    background: linear-gradient(145deg, var(--blue-50), var(--blue-100));
+    border-radius: 24px; height: 340px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative; overflow: hidden;
+    border: 1.5px solid var(--blue-100);
+  }
+  .about-visual::before {
+    content: ''; position: absolute; bottom: -40px; right: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(14,165,233,0.12));
+  }
+  .about-visual::after {
+    content: ''; position: absolute; top: -30px; left: -30px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(14,165,233,0.08), transparent);
+  }
+  .about-icon { position: relative; z-index: 1; }
+
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px;
+  }
+  .about-tag {
+    background: var(--blue-50); border: 1px solid var(--blue-100);
+    color: var(--blue-600); font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 30px; letter-spacing: 0.04em;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--gray-50); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px;
+    max-width: 1100px; margin: 0 auto; align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 22px; color: var(--gray-800); margin-bottom: 24px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; text-decoration: none; color: var(--gray-600);
+    font-size: 15px; font-weight: 400; transition: var(--transition);
+  }
+  .contact-item:hover { color: var(--blue-600); }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: white; border: 1.5px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: var(--transition); flex-shrink: 0;
+  }
+  .contact-item:hover .contact-icon { border-color: var(--blue-200); background: var(--blue-50); }
+
+  .btn-wa-large {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white; text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 14px 28px; border-radius: 50px; margin-top: 28px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3); transition: var(--transition);
+  }
+  .btn-wa-large:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
+
+  .contact-form {
+    background: white; border-radius: 20px; padding: 40px;
+    border: 1.5px solid var(--gray-200); box-shadow: var(--shadow-sm);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--gray-600); margin-bottom: 7px; letter-spacing: 0.03em;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px; border-radius: 10px;
+    border: 1.5px solid var(--gray-200); font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px; color: var(--gray-800); background: var(--gray-50);
+    outline: none; transition: var(--transition); resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--blue-400); background: white;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+  }
+  .form-group textarea { height: 110px; }
+  .form-submit {
+    width: 100%; padding: 14px; border-radius: 50px;
+    background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+    color: white; font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 15px; border: none; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.3); transition: var(--transition);
+  }
+  .form-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(37,99,235,0.4); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-800); color: rgba(255,255,255,0.7);
+    padding: 60px 5vw 32px;
+  }
+  .footer-inner {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+    max-width: 1100px; margin: 0 auto 48px;
+  }
+  .footer-brand .nav-logo-text { color: white; font-size: 16px; }
+  .footer-brand .nav-logo-sub { color: rgba(255,255,255,0.4); }
+  .footer-desc {
+    font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 16px;
+    line-height: 1.7; max-width: 280px;
+  }
+  .footer-contact-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    margin-top: 12px; text-decoration: none;
+    transition: var(--transition);
+  }
+  .footer-contact-item:hover { color: var(--accent-light); }
+
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    color: white; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    text-decoration: none; color: rgba(255,255,255,0.5); font-size: 14px;
+    transition: var(--transition);
+  }
+  .footer-links a:hover { color: var(--accent-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px; max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── MOBILE ── */
+  #mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0;
+    background: white; border-bottom: 1px solid var(--gray-200);
+    padding: 20px 5vw; z-index: 99;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  #mobile-menu.open { display: block; }
+  #mobile-menu a {
+    display: block; text-decoration: none; color: var(--gray-700);
+    font-weight: 500; padding: 12px 0; font-size: 16px;
+    border-bottom: 1px solid var(--gray-100);
+    transition: var(--transition);
+  }
+  #mobile-menu a:last-child { border-bottom: none; }
+  #mobile-menu a:hover { color: var(--blue-600); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .nav-links, .lang-toggle { display: none; }
+    .hamburger { display: flex; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { height: 220px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .steps-grid::before { display: none; }
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 72px 5vw; }
+  }
+  @media (max-width: 600px) {
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-wa { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">
+    <div class="nav-logo-icon">EDS</div>
+    <div>
+      <div class="nav-logo-text">Elevated Digital</div>
+      <div class="nav-logo-sub">Studio</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#home" data-en="Home" data-es="Inicio">Home</a></li>
+      <li><a href="#plans" data-en="Plans" data-es="Planes">Plans</a></li>
+      <li><a href="#demos" data-en="Demos" data-es="Demos">Demos</a></li>
+      <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
+      <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#home" onclick="closeMenu()" data-en="Home" data-es="Inicio">Home</a>
+  <a href="#plans" onclick="closeMenu()" data-en="Plans" data-es="Planes">Plans</a>
+  <a href="#demos" onclick="closeMenu()" data-en="Demos" data-es="Demos">Demos</a>
+  <a href="#about" onclick="closeMenu()" data-en="About" data-es="Nosotros">About</a>
+  <a href="#contact" onclick="closeMenu()" data-en="Contact" data-es="Contacto">Contact</a>
+  <div style="display:flex;gap:8px;margin-top:16px;">
+    <button class="lang-btn active" id="mob-btn-en" onclick="setLang('en')" style="border:1.5px solid var(--gray-200);border-radius:30px;">EN</button>
+    <button class="lang-btn" id="mob-btn-es" onclick="setLang('es')" style="border:1.5px solid var(--gray-200);border-radius:30px;">ES</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-content fade-up visible">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span data-en="Digital Automation Agency" data-es="Agencia de Automatización Digital">Digital Automation Agency</span>
+    </div>
+    <h1 class="hero-headline">
+      <span data-en="Automate Your Business.<br><span class='gradient-text'>Get More Bookings.</span>" data-es="Automatiza tu negocio.<br><span class='gradient-text'>Consigue más citas.</span>">
+        Automate Your Business.<br><span class="gradient-text">Get More Bookings.</span>
+      </span>
+    </h1>
+    <p class="hero-sub" data-en="We build modern websites with automated booking systems and WhatsApp reminders so your business never misses a client." data-es="Creamos sitios web modernos con sistemas de agenda automática y recordatorios por WhatsApp para que nunca pierdas un cliente.">
+      We build modern websites with automated booking systems and WhatsApp reminders so your business never misses a client.
+    </p>
+    <div class="hero-ctas">
+      <a href="#plans" class="btn-primary">
+        <span data-en="View Plans" data-es="Ver Planes">View Plans</span>
+        <span>→</span>
+      </a>
+      <a href="https://wa.me/528124164909" target="_blank" class="btn-wa">
+        <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-en="Contact on WhatsApp" data-es="Contactar por WhatsApp">Contact on WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="section-header centered fade-up">
+    <p class="section-label" data-en="Our Packages" data-es="Nuestros Paquetes">Our Packages</p>
+    <h2 class="section-title" data-en="Choose Your Plan" data-es="Elige tu Plan">Choose Your Plan</h2>
+    <p class="section-subtitle" data-en="Flexible packages built for small businesses ready to grow online." data-es="Paquetes flexibles diseñados para negocios listos para crecer online.">Flexible packages built for small businesses ready to grow online.</p>
+  </div>
+  <div class="plans-grid">
+
+    <!-- Starter -->
+    <div class="plan-card fade-up">
+      <div class="plan-name" data-en="Starter Plan" data-es="Plan Starter">Starter Plan</div>
+      <div class="plan-desc" data-en="Perfect for getting started online." data-es="Ideal para comenzar tu presencia online.">Perfect for getting started online.</div>
+      <ul class="plan-features">
+        <li><div class="check-icon">✓</div><span data-en="Professional Website" data-es="Sitio web profesional">Professional Website</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Mobile Responsive" data-es="Adaptado para celular">Mobile Responsive</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Contact Form" data-es="Formulario de contacto">Contact Form</span></li>
+        <li><div class="check-icon">✓</div><span data-en="WhatsApp Button" data-es="Botón de WhatsApp">WhatsApp Button</span></li>
+      </ul>
+      <a href="https://wa.me/528124164909" target="_blank" class="plan-cta" data-en="Get Started" data-es="Comenzar">Get Started</a>
+    </div>
+
+    <!-- Growth (featured) -->
+    <div class="plan-card featured fade-up">
+      <div class="plan-badge" data-en="Most Popular" data-es="Más Popular">Most Popular</div>
+      <div class="plan-name" style="color:white;" data-en="Growth Plan" data-es="Plan Growth">Growth Plan</div>
+      <div class="plan-desc" data-en="For businesses ready to automate bookings." data-es="Para negocios listos para automatizar citas.">For businesses ready to automate bookings.</div>
+      <ul class="plan-features">
+        <li><div class="check-icon">✓</div><span data-en="Everything in Starter" data-es="Todo lo del plan Starter">Everything in Starter</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Online Booking System" data-es="Sistema de citas online">Online Booking System</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Up to 4 staff members" data-es="Hasta 4 empleados">Up to 4 staff members</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Email notifications" data-es="Notificaciones por email">Email notifications</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Client booking page" data-es="Página de reservas">Client booking page</span></li>
+      </ul>
+      <a href="https://wa.me/528124164909" target="_blank" class="plan-cta" data-en="Get Started" data-es="Comenzar">Get Started</a>
+    </div>
+
+    <!-- Premium -->
+    <div class="plan-card fade-up">
+      <div class="plan-name" data-en="Premium Plan" data-es="Plan Premium">Premium Plan</div>
+      <div class="plan-desc" data-en="Full automation for ambitious businesses." data-es="Automatización completa para negocios ambiciosos.">Full automation for ambitious businesses.</div>
+      <ul class="plan-features">
+        <li><div class="check-icon">✓</div><span data-en="Everything in Growth" data-es="Todo lo del plan Growth">Everything in Growth</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Automated WhatsApp reminders" data-es="Recordatorios automáticos por WhatsApp">Automated WhatsApp reminders</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Booking dashboard" data-es="Panel de administración">Booking dashboard</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Google Calendar integration" data-es="Integración con Google Calendar">Google Calendar integration</span></li>
+        <li><div class="check-icon">✓</div><span data-en="Custom automations" data-es="Automatizaciones personalizadas">Custom automations</span></li>
+      </ul>
+      <a href="https://wa.me/528124164909" target="_blank" class="plan-cta" data-en="Get Started" data-es="Comenzar">Get Started</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header centered fade-up">
+    <p class="section-label" data-en="The Process" data-es="El Proceso">The Process</p>
+    <h2 class="section-title" data-en="How It Works" data-es="Cómo Funciona">How It Works</h2>
+    <p class="section-subtitle" data-en="Simple steps to get your business running on autopilot." data-es="Pasos simples para que tu negocio funcione solo.">Simple steps to get your business running on autopilot.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card fade-up">
+      <div class="step-num">1</div>
+      <div class="step-title" data-en="We create your website" data-es="Creamos tu sitio web">We create your website</div>
+      <div class="step-desc" data-en="A modern, professional site built to convert visitors into clients." data-es="Un sitio moderno y profesional diseñado para convertir visitantes en clientes.">A modern, professional site built to convert visitors into clients.</div>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-num">2</div>
+      <div class="step-title" data-en="We install your booking system" data-es="Instalamos tu sistema de agenda">We install your booking system</div>
+      <div class="step-desc" data-en="Automated scheduling integrated directly into your website." data-es="Agenda automática integrada directamente en tu sitio web.">Automated scheduling integrated directly into your website.</div>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-num">3</div>
+      <div class="step-title" data-en="Customers book online" data-es="Tus clientes reservan online">Customers book online</div>
+      <div class="step-desc" data-en="Clients pick a time, fill in details, and confirm instantly." data-es="Los clientes eligen horario, ingresan sus datos y confirman al instante.">Clients pick a time, fill in details, and confirm instantly.</div>
+    </div>
+    <div class="step-card fade-up">
+      <div class="step-num">4</div>
+      <div class="step-title" data-en="Automated reminders reduce missed appointments" data-es="Recordatorios automáticos reducen cancelaciones">Automated reminders reduce missed appointments</div>
+      <div class="step-desc" data-en="WhatsApp and email reminders keep your calendar full." data-es="Recordatorios por WhatsApp y email mantienen tu agenda llena.">WhatsApp and email reminders keep your calendar full.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section id="demos">
+  <div class="section-header centered fade-up">
+    <p class="section-label" data-en="Our Work" data-es="Nuestro Trabajo">Our Work</p>
+    <h2 class="section-title" data-en="Demo Gallery" data-es="Galería de Demos">Demo Gallery</h2>
+    <p class="section-subtitle" data-en="See what we've built for businesses like yours." data-es="Conoce lo que hemos construido para negocios como el tuyo.">See what we've built for businesses like yours.</p>
+  </div>
+  <div class="demos-grid">
+
+    <div class="demo-card fade-up">
+      <div class="demo-img">
+        <div class="demo-img-icon">✂️</div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-title" data-en="Salon & Spa" data-es="Salón & Spa">Salon & Spa</div>
+        <div class="demo-type" data-en="Booking · Beauty" data-es="Reservas · Belleza">Booking · Beauty</div>
+        <a href="https://wa.me/528124164909" target="_blank" class="btn-demo" data-en="View Demo" data-es="Ver Demo">View Demo <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="demo-card fade-up">
+      <div class="demo-img">
+        <div class="demo-img-icon">🏋️</div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-title" data-en="Fitness Studio" data-es="Estudio Fitness">Fitness Studio</div>
+        <div class="demo-type" data-en="Classes · Wellness" data-es="Clases · Bienestar">Classes · Wellness</div>
+        <a href="https://wa.me/528124164909" target="_blank" class="btn-demo" data-en="View Demo" data-es="Ver Demo">View Demo <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="demo-card fade-up">
+      <div class="demo-img">
+        <div class="demo-img-icon">🦷</div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-title" data-en="Dental Clinic" data-es="Clínica Dental">Dental Clinic</div>
+        <div class="demo-type" data-en="Appointments · Health" data-es="Citas · Salud">Appointments · Health</div>
+        <a href="https://wa.me/528124164909" target="_blank" class="btn-demo" data-en="View Demo" data-es="Ver Demo">View Demo <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="demo-card fade-up">
+      <div class="demo-img">
+        <div class="demo-img-icon">🏡</div>
+      </div>
+      <div class="demo-info">
+        <div class="demo-title" data-en="Real Estate Agency" data-es="Agencia Inmobiliaria">Real Estate Agency</div>
+        <div class="demo-type" data-en="Leads · Property" data-es="Leads · Propiedades">Leads · Property</div>
+        <a href="https://wa.me/528124164909" target="_blank" class="btn-demo" data-en="View Demo" data-es="Ver Demo">View Demo <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="fade-up">
+      <div class="about-visual">
+        <div class="about-icon">🚀</div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <p class="section-label" data-en="Who We Are" data-es="Quiénes Somos">Who We Are</p>
+      <h2 class="section-title" data-en="Built for Small Business Owners" data-es="Construido para Pequeños Negocios">Built for Small Business Owners</h2>
+      <p class="section-subtitle" data-en="Elevated Digital Studio helps local businesses modernize their online presence and automate bookings so they can focus on serving clients." data-es="Elevated Digital Studio ayuda a negocios locales a modernizar su presencia online y automatizar sus citas para que puedan enfocarse en sus clientes.">
+        Elevated Digital Studio helps local businesses modernize their online presence and automate bookings so they can focus on serving clients.
+      </p>
+      <div class="about-tags">
+        <span class="about-tag" data-en="Web Design" data-es="Diseño Web">Web Design</span>
+        <span class="about-tag" data-en="Automation" data-es="Automatización">Automation</span>
+        <span class="about-tag" data-en="WhatsApp Bots" data-es="Bots de WhatsApp">WhatsApp Bots</span>
+        <span class="about-tag" data-en="Booking Systems" data-es="Sistemas de Citas">Booking Systems</span>
+        <span class="about-tag" data-en="Small Business" data-es="Pequeños Negocios">Small Business</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header centered fade-up">
+    <p class="section-label" data-en="Get in Touch" data-es="Contáctanos">Get in Touch</p>
+    <h2 class="section-title" data-en="Let's Work Together" data-es="Trabajemos Juntos">Let's Work Together</h2>
+    <p class="section-subtitle" data-en="Tell us about your business and we'll show you how we can help." data-es="Cuéntanos sobre tu negocio y te mostraremos cómo podemos ayudarte.">Tell us about your business and we'll show you how we can help.</p>
+  </div>
+  <div class="contact-inner">
+    <div class="fade-up">
+      <h3 data-en="Reach us directly" data-es="Contáctanos directo">Reach us directly</h3>
+
+      <a href="mailto:hello@elevatedigitalstudio.work" class="contact-item">
+        <div class="contact-icon">✉️</div>
+        hello@elevatedigitalstudio.work
+      </a>
+      <a href="https://wa.me/528124164909" target="_blank" class="contact-item">
+        <div class="contact-icon">
+          <svg style="width:18px;height:18px;" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        +52 812 416 4909
+      </a>
+
+      <a href="https://wa.me/528124164909" target="_blank" class="btn-wa-large">
+        <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-en="Message us on WhatsApp" data-es="Escríbenos por WhatsApp">Message us on WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="contact-form fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label data-en="Your Name" data-es="Tu Nombre">Your Name</label>
+          <input type="text" id="f-name" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label data-en="Email Address" data-es="Correo Electrónico">Email Address</label>
+          <input type="email" id="f-email" placeholder="hello@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-en="Your Business" data-es="Tu Negocio">Your Business</label>
+        <input type="text" id="f-biz" placeholder="Salon, Gym, Clinic...">
+      </div>
+      <div class="form-group">
+        <label data-en="Interested in" data-es="Interesado en">Interested in</label>
+        <select id="f-plan">
+          <option data-en="Starter Plan" data-es="Plan Starter">Starter Plan</option>
+          <option data-en="Growth Plan" data-es="Plan Growth">Growth Plan</option>
+          <option data-en="Premium Plan" data-es="Plan Premium">Premium Plan</option>
+          <option data-en="Not sure yet" data-es="Aún no estoy seguro">Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-en="Message" data-es="Mensaje">Message</label>
+        <textarea id="f-msg" placeholder="Tell us about your business..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()" data-en="Send Message →" data-es="Enviar Mensaje →">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="display:inline-flex;">
+        <div class="nav-logo-icon">EDS</div>
+        <div style="margin-left:10px;">
+          <div class="nav-logo-text">Elevated Digital Studio</div>
+          <div class="nav-logo-sub">Digital Automation Agency</div>
+        </div>
+      </div>
+      <p class="footer-desc" data-en="Helping small businesses grow online with modern websites, automated booking systems, and WhatsApp reminders." data-es="Ayudamos a pequeños negocios a crecer online con sitios modernos, sistemas de citas automáticos y recordatorios por WhatsApp.">
+        Helping small businesses grow online with modern websites, automated booking systems, and WhatsApp reminders.
+      </p>
+      <a href="mailto:hello@elevatedigitalstudio.work" class="footer-contact-item">
+        ✉️ hello@elevatedigitalstudio.work
+      </a>
+      <a href="https://wa.me/528124164909" target="_blank" class="footer-contact-item">
+        💬 +52 812 416 4909
+      </a>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Navigation" data-es="Navegación">Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#home" data-en="Home" data-es="Inicio">Home</a></li>
+        <li><a href="#plans" data-en="Plans" data-es="Planes">Plans</a></li>
+        <li><a href="#demos" data-en="Demos" data-es="Demos">Demos</a></li>
+        <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
+        <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-en="Services" data-es="Servicios">Services</h4>
+      <ul class="footer-links">
+        <li><a href="#plans" data-en="Website Design" data-es="Diseño Web">Website Design</a></li>
+        <li><a href="#plans" data-en="Booking Systems" data-es="Sistemas de Citas">Booking Systems</a></li>
+        <li><a href="#plans" data-en="WhatsApp Automation" data-es="Automatización WhatsApp">WhatsApp Automation</a></li>
+        <li><a href="#plans" data-en="Custom Automations" data-es="Automatizaciones">Custom Automations</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Elevated Digital Studio. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></span>
+    <span data-en="Made with ❤️ for small businesses." data-es="Hecho con ❤️ para pequeños negocios.">Made with ❤️ for small businesses.</span>
+  </div>
+</footer>
+
+<script>
+  // ── LANGUAGE SYSTEM ──
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+
+    // Update button states (desktop + mobile)
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('mob-btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('mob-btn-es').classList.toggle('active', lang === 'es');
+
+    // Update all translatable elements
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const text = el.getAttribute('data-' + lang);
+      if (!text) return;
+      if (el.children.length === 0) {
+        el.textContent = text;
+      } else {
+        // Handle innerHTML for headlines with nested spans
+        el.innerHTML = text;
+      }
+    });
+
+    // Update HTML lang attribute
+    document.documentElement.lang = lang;
+
+    // Update placeholders
+    const fName = document.getElementById('f-name');
+    const fEmail = document.getElementById('f-email');
+    const fBiz = document.getElementById('f-biz');
+    const fMsg = document.getElementById('f-msg');
+    if (fName) fName.placeholder = lang === 'en' ? 'John Doe' : 'Juan Pérez';
+    if (fEmail) fEmail.placeholder = lang === 'en' ? 'hello@example.com' : 'hola@ejemplo.com';
+    if (fBiz) fBiz.placeholder = lang === 'en' ? 'Salon, Gym, Clinic...' : 'Salón, Gym, Clínica...';
+    if (fMsg) fMsg.placeholder = lang === 'en' ? 'Tell us about your business...' : 'Cuéntanos sobre tu negocio...';
+  }
+
+  // ── NAVBAR SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── MOBILE MENU ──
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('mobile-menu').classList.toggle('open', menuOpen);
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ── FORM ──
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) {
+      alert(currentLang === 'en' ? 'Please fill in your name and email.' : 'Por favor ingresa tu nombre y correo.');
+      return;
+    }
+    const msg = encodeURIComponent(
+      currentLang === 'en'
+        ? `Hi! My name is ${name} (${email}). I'm interested in your services. Business: ${document.getElementById('f-biz').value}. Plan: ${document.getElementById('f-plan').value}. ${document.getElementById('f-msg').value}`
+        : `¡Hola! Mi nombre es ${name} (${email}). Me interesan sus servicios. Negocio: ${document.getElementById('f-biz').value}. Plan: ${document.getElementById('f-plan').value}. ${document.getElementById('f-msg').value}`
+    );
+    window.open(`https://wa.me/528124164909?text=${msg}`, '_blank');
+  }
+</script>
+</body>
+</html>
